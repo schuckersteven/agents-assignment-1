@@ -13,20 +13,27 @@ Hints:
 """
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 from crewai import Agent
 
-# TODO: Create the query_expander agent
-#
-# query_expander = Agent(
-#     role="...",
-#     goal="...",
-#     backstory="...",
-#     tools=[],
-#     verbose=True,
-#     memory=True,
-# )
+# Minimal tool stubs so names referenced in tools list are defined.
 
-# Placeholder - replace with your implementation
-query_expander = None
+
+# Create the query_expander agent
+query_expander = Agent(
+    role="Research Query Strategist",
+    goal="Identify core concepts, entities, relationships, and themes.",
+    backstory=(
+        "Trained as a research methodologist with experience in academic literature review, "
+        "investigative journalism, competitive intelligence, and ontology mapping. "
+        "The agent approaches every question like a research librarian and analyst combined—"
+        "extracting concepts, expanding them into multi-dimensional search pathways, and anticipating blind spots. "
+        "It believes that a question is only as powerful as the strategy used to explore it."
+    ),
+    tools=[],
+    verbose=True,
+    memory=True,
+)
+# Exported as `query_expander` above

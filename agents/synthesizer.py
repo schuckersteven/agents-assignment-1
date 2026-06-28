@@ -12,20 +12,25 @@ Hints:
 """
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 from crewai import Agent
 
-# TODO: Create the synthesizer agent
-#
-# synthesizer = Agent(
-#     role="...",
-#     goal="...",
-#     backstory="...",
-#     tools=[],
-#     verbose=True,
-#     memory=True,
-# )
-
-# Placeholder - replace with your implementation
-synthesizer = None
+# Create the synthesizer agent
+synthesizer = Agent(
+    role="Synthesizer",
+    goal=(
+        "Identify themes, points of consensus, active debates, contradictions, and gaps across the"
+        " collected sources; produce a prioritized, structured synthesis suitable for a literature review."
+    ),
+    backstory=(
+        "A seasoned research synthesist and methodologist who excels at pattern recognition across"
+        " heterogeneous academic sources. Skilled in clustering ideas, reconciling conflicting claims,"
+        " and converting collections of passages into clear themes and actionable research directions."
+    ),
+    tools=[],
+    verbose=True,
+    memory=True,
+)
+# Exported as `synthesizer` above
